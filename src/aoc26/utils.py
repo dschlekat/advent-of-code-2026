@@ -5,7 +5,7 @@ from pathlib import Path
 
 def parse_input(filepath: str | Path) -> list[str]:
     """
-    Parse an input `txt` file, returning the contents.
+    Parse an input `txt` file, returning the contents as a list of strings.
 
     Parameters
     ----------
@@ -14,7 +14,12 @@ def parse_input(filepath: str | Path) -> list[str]:
 
     Returns
     -------
-    list of str
-        The contents of the input file.
+    list[int]
+        The contents of the input file with each line as a list element.
     """
     return Path(filepath).read_text().strip().splitlines()
+
+
+def parse_ints(strings: list[str]) -> list[int]:
+    """Parse a list of strings into a list of integers."""
+    return [int(s) for s in strings]
